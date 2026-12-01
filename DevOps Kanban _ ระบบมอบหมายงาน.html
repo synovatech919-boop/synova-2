@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/Computer1-3/Downloads/devops_kanban_drag_drop_fixed.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Kanban | ระบบมอบหมายงาน</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#20263a;--muted:#727b91;--line:#e6e9f1;--red:#a51f35;--red2:#d9475d;--shadow:0 8px 28px rgba(25,35,65,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Thai",sans-serif}
+header{background:linear-gradient(115deg,#681526,#b52840);color:white;padding:25px max(22px,calc((100% - 1440px)/2));}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:13px;align-items:center}.logo{width:48px;height:48px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0}.brand p{margin:5px 0 0;color:#f5dce1;font-size:13px}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}button:hover{transform:translateY(-1px);filter:brightness(.98)}
+.btn-white{background:white;color:#812034}.btn-red{background:var(--red);color:white}.btn-light{background:#f2f3f7;color:#424b60}.btn-outline{background:transparent;border:1px solid #d9deea;color:#4b556d}
+main{max-width:1440px;margin:24px auto;padding:0 22px 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 19px;box-shadow:var(--shadow)}.stat span{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}.stat small{color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:17px;flex-wrap:wrap}.tab{background:#e9ebf2;color:#566078}.tab.active{background:#862039;color:#fff}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar h2{font-size:19px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}input,select,textarea{font:inherit;border:1px solid #dce1eb;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #e9b4bf;border-color:#bd5368}
+.filters input{width:230px}.board{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:13px;align-items:start}.column{background:#edf0f6;border-radius:14px;padding:12px;min-height:300px}.col-head{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px;font-weight:700}.count{background:#fff;border-radius:20px;padding:3px 9px;color:#68728a;font-size:12px}.task{background:white;border:1px solid #e6e8ef;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px #1c29400b;cursor:grab;transition:opacity .18s,transform .18s}.task.dragging{opacity:.4;transform:scale(.98);cursor:grabbing}.column.drag-over{background:#f9e7eb;outline:2px dashed #a51f35;outline-offset:-4px}.task-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.task h3{font-size:15px;margin:0 0 8px;line-height:1.45}.tag{font-size:11px;background:#f9e9ed;color:#92233a;border-radius:20px;padding:4px 8px;white-space:nowrap}.task p{font-size:12px;color:#657087;line-height:1.6;margin:7px 0}.task .meta{border-top:1px solid #eff0f4;margin-top:10px;padding-top:9px}.task-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.task-actions button{font-size:11px;padding:6px 8px}.empty{color:#929bad;text-align:center;font-size:13px;padding:30px 8px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.hidden{display:none!important}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;font-size:13px}th{color:#68728a;background:#fafbfc}td .status{font-size:11px;padding:4px 8px;border-radius:20px;background:#f0f1f6}
+.modal-backdrop{position:fixed;inset:0;background:#10182c88;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:17px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #1115}.modal h2{margin:0 0 17px;font-size:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#68728a;font-weight:700}.field textarea{min-height:78px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.member-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:15px}.member{border:1px solid var(--line);border-radius:12px;padding:14px}.member strong{display:block}.member small{color:var(--muted)}
+.note{font-size:12px;color:#788197;margin-top:18px;line-height:1.6}
+@media(max-width:950px){.board{grid-template-columns:repeat(2,minmax(220px,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding:0 12px 28px}.board{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><div class="logo">▦</div><div><h1>DevOps Kanban</h1><p>ระบบมอบหมายงาน</p></div></div>
+ <div class="header-actions"><button class="btn-white" onclick="openTask()">＋ มอบหมายงานใหม่</button><button class="btn-white" onclick="openMember()">＋ เพิ่มสมาชิก</button></div>
+</div></header>
+<main>
+ <section class="stats">
+  <div class="stat"><span>งานทั้งหมด</span><strong id="total">2</strong><small>รายการที่อยู่ในระบบ</small></div>
+  <div class="stat"><span>To Do</span><strong id="todoCount">0</strong><small>รอดำเนินการ</small></div>
+  <div class="stat"><span>กำลังดำเนินการ</span><strong id="doingCount">1</strong><small>Doing / Review</small></div>
+  <div class="stat"><span>เสร็จสิ้น</span><strong id="doneCount">1</strong><small>Done</small></div>
+ </section>
+ <nav class="tabs"><button class="tab active" data-tab="boardView" onclick="showTab('boardView',this)">บอร์ด Kanban</button><button class="tab" data-tab="equipmentView" onclick="showTab('equipmentView',this)">รายการอุปกรณ์</button><button class="tab" data-tab="memberView" onclick="showTab('memberView',this)">สมาชิกในทีม</button></nav>
+ <section id="boardView" class="">
+  <div class="toolbar"><h2>บอร์ดติดตามงาน</h2><div class="filters"><input id="search" placeholder="ค้นหางาน / อุปกรณ์ / ผู้รับผิดชอบ..." oninput="render()"><select id="memberFilter" onchange="render()"><option value="">สมาชิกทั้งหมด</option><option value="1793730184817">Tester(ณัฐนนท์ ช่วยชู)</option><option value="1793730519937">PO(อมลวรรณ คำลอย)</option><option value="1793730795113">QA(จิราวรรณ ไกรงวค์)</option><option value="1793730955521">Developer(ณัฐนนท์  ช่วยชู)</option></select></div></div>
+  <div class="board" id="board"><div class="column" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'todo')"><div class="col-head"><span>To Do</span><span class="count">0 งาน</span></div><div class="empty">ยังไม่มีงานในสถานะนี้</div></div><div class="column" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'doing')"><div class="col-head"><span>Doing</span><span class="count">0 งาน</span></div><div class="empty">ยังไม่มีงานในสถานะนี้</div></div><div class="column" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'review')"><div class="col-head"><span>Review</span><span class="count">1 งาน</span></div><article class="task" draggable="true" ondragstart="startDrag(event, 2)" ondragend="endDrag(event)"><div class="task-top"><h3>พัฒนาระบบค้นหารายการอาหาร</h3><span class="tag">ปกติ</span></div><p>🖥 คอมพิวเตอร์เครื่องที่ 2</p><p>👤 QA(จิราวรรณ ไกรงวค์)</p><p>เพิ่มช่องค้นหาเพื่อให้ลูกค้าสามารถค้นหาอาหารจากชื่อเมนูได้</p><p class="meta"><b>เกณฑ์ตรวจรับ</b><br>ค้นหาอาหารได้ถูกต้อง และแสดงผลลัพธ์ที่ตรงกับคำค้นหา</p><div class="task-actions"><button class="btn-light" onclick="editTask(2)">แก้ไข</button><button class="btn-light" onclick="moveTask(2)">เปลี่ยนสถานะ</button><button class="btn-light" onclick="deleteTask(2)">ลบ</button></div></article></div><div class="column" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, 'done')"><div class="col-head"><span>Done</span><span class="count">1 งาน</span></div><article class="task" draggable="true" ondragstart="startDrag(event, 1)" ondragend="endDrag(event)"><div class="task-top"><h3>พัฒนาระบบแสดงรายการอาหาร</h3><span class="tag">สูง</span></div><p>🖥 คอมพิวเตอร์เครื่องที่ 1</p><p>👤 QA(จิราวรรณ ไกรงวค์)</p><p>พัฒนาระบบแสดงรายการอาหารพร้อมรูปภาพ ชื่ออาหาร รายละเอียด และราคา</p><p class="meta"><b>เกณฑ์ตรวจรับ</b><br>แสดงรายการอาหารได้ถูกต้อง รูปภาพตรงกับเมนู และราคาแสดงครบทุกเมนู</p><div class="task-actions"><button class="btn-light" onclick="editTask(1)">แก้ไข</button><button class="btn-light" onclick="moveTask(1)">เปลี่ยนสถานะ</button><button class="btn-light" onclick="deleteTask(1)">ลบ</button></div></article></div></div>
+ </section>
+ <section id="equipmentView" class="hidden">
+  <div class="toolbar"><h2>รายการอุปกรณ์คอมพิวเตอร์</h2><button class="btn-red" onclick="openEquipment()">＋ เพิ่มอุปกรณ์</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>รหัสอุปกรณ์</th><th>ชื่ออุปกรณ์ / คอมพิวเตอร์</th><th>รายละเอียด</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="equipmentRows"><tr><td>PC-001</td><td><b>คอมพิวเตอร์เครื่องที่ 1</b></td><td>Desktop Computer</td><td><span class="status">พร้อมใช้งาน</span></td><td><button class="btn-light" onclick="deleteEquipment(1)">ลบ</button></td></tr><tr><td>PC-002</td><td><b>คอมพิวเตอร์เครื่องที่ 2</b></td><td>Desktop Computer</td><td><span class="status">พร้อมใช้งาน</span></td><td><button class="btn-light" onclick="deleteEquipment(2)">ลบ</button></td></tr><tr><td>NB-001</td><td><b>โน้ตบุ๊กสำหรับทดสอบ</b></td><td>Notebook</td><td><span class="status">รอตรวจสอบ</span></td><td><button class="btn-light" onclick="deleteEquipment(3)">ลบ</button></td></tr></tbody></table></div>
+ </section>
+ <section id="memberView" class="hidden">
+  <div class="toolbar"><h2>สมาชิกและผู้รับผิดชอบ</h2><button class="btn-red" onclick="openMember()">＋ เพิ่มสมาชิก</button></div><div class="member-list" id="memberList"><div class="member"><strong>Tester(ณัฐนนท์ ช่วยชู)</strong><small>Tester · งานที่รับผิดชอบ 0 งาน</small><div style="margin-top:10px"><button class="btn-light" onclick="deleteMember(1793730184817)">ลบสมาชิก</button></div></div><div class="member"><strong>PO(อมลวรรณ คำลอย)</strong><small>PO · งานที่รับผิดชอบ 0 งาน</small><div style="margin-top:10px"><button class="btn-light" onclick="deleteMember(1793730519937)">ลบสมาชิก</button></div></div><div class="member"><strong>QA(จิราวรรณ ไกรงวค์)</strong><small>QA · งานที่รับผิดชอบ 2 งาน</small><div style="margin-top:10px"><button class="btn-light" onclick="deleteMember(1793730795113)">ลบสมาชิก</button></div></div><div class="member"><strong>Developer(ณัฐนนท์  ช่วยชู)</strong><small>Developer · งานที่รับผิดชอบ 0 งาน</small><div style="margin-top:10px"><button class="btn-light" onclick="deleteMember(1793730955521)">ลบสมาชิก</button></div></div></div>
+ </section>
+ <p class="note">ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้ (Local Storage) เหมาะสำหรับต้นแบบ/ทดลองใช้งาน หากต้องการให้สมาชิกหลายคนเห็นข้อมูลชุดเดียวกันจากคนละเครื่อง ต้องเชื่อมต่อฐานข้อมูลและระบบเข้าสู่ระบบเพิ่มเติม</p>
+</main>
+<div class="modal-backdrop" id="taskModal"><div class="modal"><h2 id="taskModalTitle">แก้ไขรายละเอียดงาน</h2><form id="taskForm"><div class="form-grid">
+ <div class="field full"><label>ชื่องานที่ต้องทำ *</label><input id="taskTitle" required="" placeholder="เช่น ติดตั้งระบบปฏิบัติการคอมพิวเตอร์"></div>
+ <div class="field"><label>อุปกรณ์ / ชื่อคอมพิวเตอร์</label><select id="taskEquipment"><option value="">ไม่ระบุ</option><option value="1">PC-001 - คอมพิวเตอร์เครื่องที่ 1</option><option value="2">PC-002 - คอมพิวเตอร์เครื่องที่ 2</option><option value="3">NB-001 - โน้ตบุ๊กสำหรับทดสอบ</option></select></div>
+ <div class="field"><label>ผู้รับผิดชอบ *</label><select id="taskMember" required=""><option value="1793730184817">Tester(ณัฐนนท์ ช่วยชู)</option><option value="1793730519937">PO(อมลวรรณ คำลอย)</option><option value="1793730795113">QA(จิราวรรณ ไกรงวค์)</option><option value="1793730955521">Developer(ณัฐนนท์  ช่วยชู)</option></select></div>
+ <div class="field"><label>สถานะ</label><select id="taskStatus"><option value="todo">To Do</option><option value="doing">Doing</option><option value="review">Review</option><option value="done">Done</option></select></div>
+ <div class="field"><label>ความสำคัญ</label><select id="taskPriority"><option>ปกติ</option><option>สูง</option><option>เร่งด่วน</option></select></div>
+ <div class="field full"><label>รายละเอียดงาน</label><textarea id="taskDescription" placeholder="อธิบายสิ่งที่ต้องดำเนินการ..."></textarea></div>
+ <div class="field full"><label>เกณฑ์ตรวจรับงาน *</label><textarea id="taskCriteria" required="" placeholder="เช่น เปิดเครื่องได้ เข้า Windows ได้ และทดสอบอินเทอร์เน็ตผ่าน"></textarea></div>
+ </div><div class="modal-actions"><button type="button" class="btn-light" onclick="closeModal('taskModal')">ยกเลิก</button><button class="btn-red" type="submit">บันทึกงาน</button></div></form></div></div>
+<div class="modal-backdrop" id="memberModal"><div class="modal"><h2>เพิ่มสมาชิกในทีม</h2><form id="memberForm"><div class="form-grid"><div class="field full"><label>ชื่อสมาชิก *</label><input id="memberName" required="" placeholder="ชื่อ - นามสกุล"></div><div class="field full"><label>หน้าที่ / ตำแหน่ง</label><input id="memberRole" placeholder="เช่น Developer, Tester, Admin"></div></div><div class="modal-actions"><button type="button" class="btn-light" onclick="closeModal('memberModal')">ยกเลิก</button><button class="btn-red">เพิ่มสมาชิก</button></div></form></div></div>
+<div class="modal-backdrop" id="equipmentModal"><div class="modal"><h2>เพิ่มอุปกรณ์คอมพิวเตอร์</h2><form id="equipmentForm"><div class="form-grid"><div class="field"><label>รหัสอุปกรณ์ *</label><input id="equipmentCode" required="" placeholder="PC-001"></div><div class="field"><label>ชื่ออุปกรณ์ *</label><input id="equipmentName" required="" placeholder="คอมพิวเตอร์ห้องปฏิบัติการ 1"></div><div class="field full"><label>รายละเอียด</label><input id="equipmentDetail" placeholder="เช่น Dell OptiPlex / RAM 16GB"></div><div class="field full"><label>สถานะอุปกรณ์</label><select id="equipmentStatus"><option>พร้อมใช้งาน</option><option>กำลังซ่อม</option><option>รอตรวจสอบ</option><option>ไม่พร้อมใช้งาน</option></select></div></div><div class="modal-actions"><button type="button" class="btn-light" onclick="closeModal('equipmentModal')">ยกเลิก</button><button class="btn-red">บันทึกอุปกรณ์</button></div></form></div></div>
+<script>
+const KEY='devopsKanbanV1';
+const seed={members:[{id:1,name:'Developer (สมาชิกคนที่ 2)',role:'Developer'},{id:2,name:'Tester (สมาชิกคนที่ 3)',role:'Tester'}],equipment:[{id:1,code:'PC-001',name:'คอมพิวเตอร์เครื่องที่ 1',detail:'Desktop Computer',status:'พร้อมใช้งาน'},{id:2,code:'PC-002',name:'คอมพิวเตอร์เครื่องที่ 2',detail:'Desktop Computer',status:'พร้อมใช้งาน'},{id:3,code:'NB-001',name:'โน้ตบุ๊กสำหรับทดสอบ',detail:'Notebook',status:'รอตรวจสอบ'}],tasks:[{id:1,title:'ตรวจสอบและบันทึกรายการอุปกรณ์',equipmentId:1,memberId:1,status:'todo',priority:'สูง',description:'ตรวจสอบข้อมูลอุปกรณ์และบันทึกรายละเอียดลงระบบ',criteria:'มีรายการอุปกรณ์ครบ 3 รายการ รหัสไม่ซ้ำ และเปิดดูรายละเอียดได้'},{id:2,title:'ทดสอบการใช้งานคอมพิวเตอร์',equipmentId:2,memberId:2,status:'doing',priority:'ปกติ',description:'ตรวจสอบการเปิดเครื่องและการเชื่อมต่อเครือข่าย',criteria:'เปิดเครื่องได้ เข้าสู่ระบบได้ และเชื่อมต่ออินเทอร์เน็ตได้'}]};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}
+let editTaskId=null;
+const statuses=[['todo','To Do'],['doing','Doing'],['review','Review'],['done','Done']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function memberName(id){return data.members.find(x=>x.id==id)?.name||'ไม่ระบุ'}
+function equipmentName(id){return data.equipment.find(x=>x.id==id)?.name||'ไม่ระบุอุปกรณ์'}
+let draggedTaskId = null;
+
+// เริ่มลากการ์ดงาน
+function startDrag(event, id) {
+  draggedTaskId = id;
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', String(id));
+  event.currentTarget.classList.add('dragging');
+}
+
+// อนุญาตให้วางการ์ดในคอลัมน์
+function allowDrop(event) {
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  event.currentTarget.classList.add('drag-over');
+}
+
+function leaveDrop(event) {
+  // ลบไฮไลต์เมื่อเมาส์ออกจากคอลัมน์จริง ๆ
+  if (!event.currentTarget.contains(event.relatedTarget)) {
+    event.currentTarget.classList.remove('drag-over');
+  }
+}
+
+// เปลี่ยนสถานะงานตามคอลัมน์ที่นำการ์ดไปวาง
+function dropTask(event, newStatus) {
+  event.preventDefault();
+  const id = Number(event.dataTransfer.getData('text/plain') || draggedTaskId);
+  const task = data.tasks.find(item => item.id === id);
+  if (task && statuses.some(status => status[0] === newStatus)) {
+    task.status = newStatus;
+    save(); // บันทึกลง Local Storage และวาดบอร์ดใหม่
+  }
+  draggedTaskId = null;
+  document.querySelectorAll('.column').forEach(col => col.classList.remove('drag-over'));
+}
+
+function endDrag(event) {
+  event.currentTarget.classList.remove('dragging');
+  draggedTaskId = null;
+  document.querySelectorAll('.column').forEach(col => col.classList.remove('drag-over'));
+}
+
+function render(){
+ document.getElementById('total').textContent=data.tasks.length;
+ document.getElementById('todoCount').textContent=data.tasks.filter(t=>t.status==='todo').length;
+ document.getElementById('doingCount').textContent=data.tasks.filter(t=>['doing','review'].includes(t.status)).length;
+ document.getElementById('doneCount').textContent=data.tasks.filter(t=>t.status==='done').length;
+ const mf=document.getElementById('memberFilter'),old=mf.value;mf.innerHTML='<option value="">สมาชิกทั้งหมด</option>'+data.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');mf.value=old;
+ const q=document.getElementById('search').value.toLowerCase(),member=mf.value;
+ document.getElementById('board').innerHTML=statuses.map(([key,label])=>{let list=data.tasks.filter(t=>t.status===key&&(!member||t.memberId==member)&&[t.title,t.description,t.criteria,memberName(t.memberId),equipmentName(t.equipmentId)].join(' ').toLowerCase().includes(q));
+ return `<div class="column" ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropTask(event, '${key}')"><div class="col-head"><span>${label}</span><span class="count">${list.length} งาน</span></div>${list.length?list.map(t=>`<article class="task" draggable="true" ondragstart="startDrag(event, ${t.id})" ondragend="endDrag(event)"><div class="task-top"><h3>${esc(t.title)}</h3><span class="tag">${esc(t.priority)}</span></div><p>🖥 ${esc(equipmentName(t.equipmentId))}</p><p>👤 ${esc(memberName(t.memberId))}</p>${t.description?`<p>${esc(t.description)}</p>`:''}<p class="meta"><b>เกณฑ์ตรวจรับ</b><br>${esc(t.criteria)}</p><div class="task-actions"><button class="btn-light" onclick="editTask(${t.id})">แก้ไข</button><button class="btn-light" onclick="moveTask(${t.id})">เปลี่ยนสถานะ</button><button class="btn-light" onclick="deleteTask(${t.id})">ลบ</button></div></article>`).join(''):'<div class="empty">ยังไม่มีงานในสถานะนี้</div>'}</div>`}).join('');
+ document.getElementById('equipmentRows').innerHTML=data.equipment.map(e=>`<tr><td>${esc(e.code)}</td><td><b>${esc(e.name)}</b></td><td>${esc(e.detail)}</td><td><span class="status">${esc(e.status)}</span></td><td><button class="btn-light" onclick="deleteEquipment(${e.id})">ลบ</button></td></tr>`).join('')||'<tr><td colspan="5">ยังไม่มีอุปกรณ์</td></tr>';
+ document.getElementById('memberList').innerHTML=data.members.map(m=>`<div class="member"><strong>${esc(m.name)}</strong><small>${esc(m.role||'สมาชิกทีม')} · งานที่รับผิดชอบ ${data.tasks.filter(t=>t.memberId==m.id).length} งาน</small><div style="margin-top:10px"><button class="btn-light" onclick="deleteMember(${m.id})">ลบสมาชิก</button></div></div>`).join('')||'<p>ยังไม่มีสมาชิก</p>';
+}
+function showTab(id,el){['boardView','equipmentView','memberView'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openTask(){editTaskId=null;document.getElementById('taskForm').reset();document.getElementById('taskModalTitle').textContent='มอบหมายงานใหม่';fillTaskSelects();document.getElementById('taskModal').classList.add('show')}
+function fillTaskSelects(){document.getElementById('taskMember').innerHTML=data.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');document.getElementById('taskEquipment').innerHTML='<option value="">ไม่ระบุ</option>'+data.equipment.map(e=>`<option value="${e.id}">${esc(e.code)} - ${esc(e.name)}</option>`).join('')}
+function editTask(id){let t=data.tasks.find(x=>x.id===id);if(!t)return;editTaskId=id;fillTaskSelects();taskTitle.value=t.title;taskEquipment.value=t.equipmentId||'';taskMember.value=t.memberId;taskStatus.value=t.status;taskPriority.value=t.priority;taskDescription.value=t.description;taskCriteria.value=t.criteria;document.getElementById('taskModalTitle').textContent='แก้ไขรายละเอียดงาน';document.getElementById('taskModal').classList.add('show')}
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let t={id:editTaskId||Date.now(),title:taskTitle.value.trim(),equipmentId:taskEquipment.value,memberId:Number(taskMember.value),status:taskStatus.value,priority:taskPriority.value,description:taskDescription.value.trim(),criteria:taskCriteria.value.trim()};if(editTaskId)data.tasks=data.tasks.map(x=>x.id===editTaskId?t:x);else data.tasks.push(t);save();closeModal('taskModal')});
+function moveTask(id){let t=data.tasks.find(x=>x.id===id),i=statuses.findIndex(x=>x[0]===t.status);t.status=statuses[(i+1)%4][0];save()}
+function deleteTask(id){if(confirm('ยืนยันลบงานนี้หรือไม่?')){data.tasks=data.tasks.filter(t=>t.id!==id);save()}}
+function openMember(){document.getElementById('memberForm').reset();document.getElementById('memberModal').classList.add('show')}
+document.getElementById('memberForm').addEventListener('submit',e=>{e.preventDefault();const nameInput=document.getElementById('memberName');const roleInput=document.getElementById('memberRole');const name=nameInput.value.trim();if(!name){nameInput.focus();return;}data.members.push({id:Date.now(),name,role:roleInput.value.trim()});save();document.getElementById('memberForm').reset();closeModal('memberModal')});
+function deleteMember(id){if(data.tasks.some(t=>t.memberId==id)){alert('สมาชิกนี้ยังมีงานที่รับผิดชอบ กรุณาเปลี่ยนผู้รับผิดชอบก่อนลบ');return}if(confirm('ยืนยันลบสมาชิก?')){data.members=data.members.filter(m=>m.id!==id);save()}}
+function openEquipment(){document.getElementById('equipmentForm').reset();document.getElementById('equipmentModal').classList.add('show')}
+document.getElementById('equipmentForm').addEventListener('submit',e=>{e.preventDefault();if(data.equipment.some(x=>x.code.toLowerCase()===equipmentCode.value.trim().toLowerCase())){alert('รหัสอุปกรณ์นี้มีอยู่แล้ว');return}data.equipment.push({id:Date.now(),code:equipmentCode.value.trim(),name:equipmentName.value.trim(),detail:equipmentDetail.value.trim(),status:equipmentStatus.value});save();closeModal('equipmentModal')});
+function deleteEquipment(id){if(data.tasks.some(t=>t.equipmentId==id)){alert('อุปกรณ์นี้ถูกผูกกับงานอยู่ กรุณาแก้ไขงานก่อนลบ');return}if(confirm('ยืนยันลบอุปกรณ์?')){data.equipment=data.equipment.filter(e=>e.id!==id);save()}}
+render();
+</script>
+</body></html>
